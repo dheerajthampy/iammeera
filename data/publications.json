@@ -1,0 +1,29 @@
+[
+  {
+    "type": "Research project",
+    "title": "Implementation of Test Response Analyzer (TRA) Architecture for SoC Testing Solutions",
+    "venue": "",
+    "date": "",
+    "summary": "Evaluated across four SoC benchmarks to optimize test data volume, test time, and ATE utilization.",
+    "citation": "Meera Thampy. “Implementation of Test Response Analyzer (TRA) Architecture for SoC Testing Solutions.” Research project.",
+    "bibtex": "@misc{thampy_tra_architecture,\n  author = {Meera Thampy},\n  title = {Implementation of Test Response Analyzer (TRA) Architecture for SoC Testing Solutions},\n  note = {Research project; evaluated across four SoC benchmarks}\n}"
+  },
+  {
+    "type": "Journal paper",
+    "title": "Improved Architecture for Direct Comparison of Data Encoded with Hard Systematic Error Correcting Codes",
+    "venue": "IJIRCCE",
+    "date": "July 2015",
+    "summary": "A paper on direct comparison architecture for data encoded with hard systematic error correcting codes.",
+    "citation": "Meera Thampy. “Improved Architecture for Direct Comparison of Data Encoded with Hard Systematic Error Correcting Codes.” IJIRCCE, July 2015.",
+    "bibtex": "@article{thampy2015improved,\n  author = {Meera Thampy},\n  title = {Improved Architecture for Direct Comparison of Data Encoded with Hard Systematic Error Correcting Codes},\n  journal = {IJIRCCE},\n  month = {July},\n  year = {2015}\n}"
+  },
+  {
+    "type": "Journal paper",
+    "title": "Low Latency CORDIC Architecture in FFT",
+    "venue": "IJARECE",
+    "date": "October 2014",
+    "summary": "A low-latency CORDIC architecture for the fast Fourier transform.",
+    "citation": "Meera Thampy. “Low Latency CORDIC Architecture in FFT.” IJARECE, October 2014.",
+    "bibtex": "@article{thampy2014cordic,\n  author = {Meera Thampy},\n  title = {Low Latency CORDIC Architecture in FFT},\n  journal = {IJARECE},\n  month = {October},\n  year = {2014}\n}"
+  }
+]

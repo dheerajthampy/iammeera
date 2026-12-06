@@ -1,0 +1,29 @@
+[
+  {
+    "title": "Introduction to Verilog HDL & FPGA Flow",
+    "description": "An introduction to hardware description with Verilog and the core steps in an FPGA design flow.",
+    "category": "vlsi-fpga",
+    "categoryLabel": "VLSI & FPGA",
+    "videoId": "YOUR_ID_001",
+    "placeholder": true,
+    "note": "Placeholder embed — replace YOUR_ID_001 with the real YouTube video ID."
+  },
+  {
+    "title": "SoC Testing & Test Response Analyzer Overview",
+    "description": "A walkthrough of SoC testing concepts and the Test Response Analyzer architecture.",
+    "category": "vlsi-fpga",
+    "categoryLabel": "VLSI & FPGA",
+    "videoId": "YOUR_ID_002",
+    "placeholder": true,
+    "note": "Placeholder embed — replace YOUR_ID_002 with the real YouTube video ID."
+  },
+  {
+    "title": "Digital Electronics Lab Walkthrough",
+    "description": "A guided overview of a digital electronics laboratory exercise and its workflow.",
+    "category": "lab-walkthroughs",
+    "categoryLabel": "Lab Walkthroughs",
+    "videoId": "YOUR_ID_003",
+    "placeholder": true,
+    "note": "Placeholder embed — replace YOUR_ID_003 with the real YouTube video ID."
+  }
+]

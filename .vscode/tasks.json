@@ -1,0 +1,10 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Start Live Preview",
+      "type": "Live Preview",
+      "workspacePath": "${workspaceFolder}"
+    }
+  ]
+}
