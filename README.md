@@ -45,9 +45,9 @@ Place the image at `assets/profile.jpg`, then change the profile image `src` in 
 
 ## Publish with GitHub Pages
 
-1. Push these files to a GitHub repository.
-2. In the repository, open **Settings → Pages**.
-3. Choose **Deploy from a branch**, select the branch and `/ (root)` folder, then save.
-4. Open the published Pages URL after the deployment completes.
+1. Push the site to a GitHub repository.
+2. In the repository, open **Settings → Pages** and set the source to **GitHub Actions**.
+3. Merge the workflow in `.github/workflows/pages.yml` into `main`. Every push to `main` will deploy the site.
+4. Check the **Actions** tab for the deployment result, then open the Pages URL shown in the `github-pages` environment.
 
 Paths to CSS, JavaScript, JSON, and images are relative to the site, so the page also works when published under a GitHub Pages project subpath. Google Fonts load from Google Fonts when network access is available; local system font fallbacks are included.
