@@ -54,7 +54,7 @@ function showMessage(container, message, isError = false) {
 
 async function loadData(path) {
   const url = new URL(path, document.baseURI);
-  const response = await fetch(url);
+  const response = await fetch(url, { cache: "no-cache" });
   if (!response.ok) throw new Error(`Could not load ${url.pathname}: HTTP ${response.status}`);
   return response.json();
 }
