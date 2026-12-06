@@ -4,7 +4,6 @@ const menuToggle = document.querySelector(".menu-toggle");
 const navigation = document.querySelector(".site-nav");
 const toast = document.querySelector("#toast");
 let toastTimer;
-let videos = [];
 
 function getPreferredTheme() {
   const savedTheme = localStorage.getItem("meera-portfolio-theme");
@@ -75,35 +74,6 @@ function makeCopyButton(label, content, format) {
   return button;
 }
 
-function renderVideos(items) {
-  const container = document.querySelector("#videos-grid");
-  if (!items.length) {
-    container.replaceChildren(element("p", "empty-message", "No videos in this category yet."));
-    return;
-  }
-
-  const cards = items.map((video) => {
-    const article = element("article", "video-card");
-    const frame = document.createElement("iframe");
-    frame.className = "video-frame";
-    frame.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(video.videoId)}`;
-    frame.title = video.title;
-    frame.loading = "lazy";
-    frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
-    frame.referrerPolicy = "strict-origin-when-cross-origin";
-    frame.allowFullscreen = true;
-
-    const info = element("div", "video-info");
-    info.append(element("span", "card-kicker", video.categoryLabel));
-    info.append(element("h3", "", video.title));
-    info.append(element("p", "", video.description));
-    if (video.placeholder) info.append(element("small", "placeholder-note", video.note));
-    article.append(frame, info);
-    return article;
-  });
-  container.replaceChildren(...cards);
-}
-
 function renderPublications(items) {
   const container = document.querySelector("#publications-grid");
   if (!items.length) {
@@ -170,18 +140,6 @@ function renderCareer(items) {
   container.replaceChildren(...entries);
 }
 
-document.querySelector(".filter-bar").addEventListener("click", (event) => {
-  const button = event.target.closest("[data-video-filter]");
-  if (!button) return;
-  const category = button.dataset.videoFilter;
-  document.querySelectorAll("[data-video-filter]").forEach((filterButton) => {
-    const selected = filterButton === button;
-    filterButton.classList.toggle("is-active", selected);
-    filterButton.setAttribute("aria-pressed", String(selected));
-  });
-  renderVideos(category === "all" ? videos : videos.filter((video) => video.category === category));
-});
-
 async function copyText(text) {
   if (!navigator.clipboard?.writeText) throw new Error("Clipboard access is unavailable in this browser context.");
   await navigator.clipboard.writeText(text);
@@ -211,20 +169,17 @@ document.addEventListener("click", async (event) => {
 
 async function initializePortfolio() {
   try {
-    const [videoItems, publicationItems, fdpItems, careerItems] = await Promise.all([
-      loadData("./data/videos.json"),
+    const [publicationItems, fdpItems, careerItems] = await Promise.all([
       loadData("./data/publications.json"),
       loadData("./data/fdps.json"),
       loadData("./data/career.json"),
     ]);
-    videos = videoItems;
-    renderVideos(videos);
     renderPublications(publicationItems);
     renderFdps(fdpItems);
     renderCareer(careerItems);
   } catch (error) {
     console.error("Portfolio content could not be loaded:", error);
-    document.querySelectorAll("#videos-grid, #publications-grid, #fdps-grid, #career-timeline").forEach((container) => {
+    document.querySelectorAll("#publications-grid, #fdps-grid, #career-timeline").forEach((container) => {
       showMessage(container, "Some portfolio content could not be loaded. Please refresh the page or check the JSON data files.", true);
     });
   }
