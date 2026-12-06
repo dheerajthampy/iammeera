@@ -16,17 +16,6 @@ Then visit <http://localhost:8000>. Stop the server with `Ctrl+C`.
 
 All lists are JSON files in `data/`. Keep the existing field names and JSON syntax (double quotes, commas between items, and no trailing comma).
 
-### Add or update a video
-
-Edit `data/videos.json`. Copy the ID portion from a YouTube URL such as `https://www.youtube.com/watch?v=AbCdEfGhIjK` and set `videoId` to `AbCdEfGhIjK`. Set `placeholder` to `false` and remove or update the placeholder `note`. Each entry includes:
-
-- `title`, `description`
-- `category` (`vlsi-fpga`, `core-electronics`, or `lab-walkthroughs`) and `categoryLabel`
-- `videoId`
-- `placeholder` and `note` (used to identify sample entries)
-
-The three starter IDs (`YOUR_ID_001`–`YOUR_ID_003`) are placeholders, not real lectures. The videos section provides category filters and loads embeds lazily.
-
 ### Add a paper or project
 
 Add an object to `data/publications.json` with `type`, `title`, `venue`, `date`, `summary`, `citation`, and `bibtex`. Use empty strings for unavailable venue/date fields. The page provides one-click citation and BibTeX copy buttons.
